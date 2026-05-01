@@ -1,0 +1,119 @@
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  .calculator-wrap {
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 420px;
+    margin: 0;
+    padding: 16px;
+  }
+
+  .calculator-box {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 8px;
+    width: min(100%, 360px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .calculator-box h1 {
+    color: #2563eb;
+    margin: 0 0 20px;
+    text-align: center;
+    font-size: 26px;
+  }
+
+  .calculator-box label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .calculator-box input,
+  .calculator-box select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 16px;
+  }
+
+  .calculator-box button {
+    width: 100%;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+
+  .calculator-box button:hover {
+    background: #1d4ed8;
+  }
+
+  #results {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    text-align: center;
+  }
+</style>
+
+<div class="calculator-wrap">
+  <div class="calculator-box">
+    <h1>Kalkulator Biaya</h1>
+
+    <label for="price">Pilih harga</label>
+    <select id="price" onchange="countTotal()">
+      <option value="150000">Rp150.000</option>
+    </select>
+
+    <label for="amount">Jumlah</label>
+    <input type="number" id="amount" min="1" value="1" oninput="countTotal()">
+
+    <button type="button" onclick="countTotal()">Hitung</button>
+
+    <div id="results">Total: Rp150.000</div>
+  </div>
+</div>
+
+<script>
+  function formatRupiah(value) {
+    return "Rp" + Number(value).toLocaleString("id-ID");
+  }
+
+  function fillPriceOptions() {
+    var priceSelect = document.getElementById("price");
+    priceSelect.innerHTML = "";
+
+    for (var price = 150000; price <= 350000; price += 5000) {
+      var option = document.createElement("option");
+      option.value = price;
+      option.text = formatRupiah(price);
+      priceSelect.appendChild(option);
+    }
+  }
+
+  function countTotal() {
+    var price = Number(document.getElementById("price").value) || 0;
+    var amount = Number(document.getElementById("amount").value) || 0;
+    var total = price * amount;
+
+    document.getElementById("results").innerText = "Total: " + formatRupiah(total);
+  }
+
+  fillPriceOptions();
+  countTotal();
+</script>
